@@ -1,42 +1,165 @@
-import ServicePage from "../../components/ServicePage";
+import { CheckCircle, Zap, Flame, Sun } from "lucide-react";
+import { ServiceHero, StatsStrip, QuoteStrip, ProcessSection, TestimonialSection, FAQAccordion, ContactSection } from "../../components/ServicePage";
+
+const AREAS = [
+  {
+    icon: <Zap size={18} className="text-accent" />,
+    title: "Elektřina",
+    text: "Srovnám nabídky dodavatelů elektřiny a optimalizuji tarif podle vaší skutečné spotřeby. Přechod zařídím za vás — vy nic neřešíte.",
+  },
+  {
+    icon: <Flame size={18} className="text-accent" />,
+    title: "Plyn",
+    text: "Tarify na plyn se liší výrazně dodavatel od dodavatele. Projdu faktury, navrhnu optimální tarif a zajistím přechod bez výpadku dodávky.",
+  },
+  {
+    icon: <Sun size={18} className="text-accent" />,
+    title: "Fotovoltaika a baterie",
+    text: "Výběr dodavatele, projekt, dotace NZÚ Light až 200 000 Kč — kompletní servis od návrhu po vyúčtování dotace. Návratnost 5–8 let.",
+  },
+  {
+    icon: <CheckCircle size={18} className="text-accent" />,
+    title: "Tepelné čerpadlo",
+    text: "Přechod z elektrokotle nebo plynu na tepelné čerpadlo — výběr výkonu, dodavatele a dotace z NZÚ nebo kotlíkového programu.",
+  },
+];
+
+const STEPS = [
+  { title: "Audit spotřeby", text: "Přijedu za vámi a projdeme faktury a smlouvy. Zjistím váš skutečný odběr, tarif a co za něj platíte — a kde jsou peníze navíc." },
+  { title: "Srovnání trhu", text: "Porovnám nabídky dodavatelů elektřiny a plynu. U fotovoltaiky nebo tepelného čerpadla projdu také dotační možnosti a návratnost investice." },
+  { title: "Doporučení a výběr", text: "Dostanete jasné číslo: kolik ušetříte a jak. Vždy vysvětlím, co a proč doporučuji. Nenutím k žádnému konkrétnímu dodavateli — vybíráme spolu." },
+  { title: "Přechod bez starostí", text: "Celý přechod zařídím za vás — od výpovědi stávající smlouvy po aktivaci nové nebo podání dotace. Vy nemusíte dělat nic." },
+];
+
+const FAQ = [
+  { q: "Je přechod dodavatele rizikový?", a: "Ne. Přechod je ze zákona regulovaný, distribuce elektřiny zůstává stejná, mění se jen obchodní dodavatel. V praxi se liší jen číslo faktury a výše zálohy. Fyzicky se na nic nesahá." },
+  { q: "Jak dlouho trvá přechod?", a: "Standardní přechod trvá 2–3 měsíce od podpisu smlouvy. Během té doby platíte starému dodavateli. Po skončení smlouvy se přechod dokončí automaticky." },
+  { q: "Vyplatí se dnes fotovoltaika?", a: "Záleží na domě, spotřebě a dostupné dotaci. Průměrně se investice vrátí za 6–10 let. S dotací Nová zelená úsporám (až 200 000 Kč) je návratnost kratší. Konkrétní propočet udělám zdarma." },
+  { q: "Mohu přejít, když mám pevnou smlouvu?", a: "Záleží na podmínkách smlouvy. Většina smluv má výpovědní lhůtu 3 měsíce nebo poplatek za předčasné ukončení. Projdu smlouvu a řeknu vám, co to obnáší." },
+  { q: "Pomůžete i s tepelným čerpadlem?", a: "Ano. Tepelná čerpadla jsou dnes součástí programu Nová zelená úsporám. Pomohu s výběrem typu (vzduch-voda, země-voda), dodavatele i podáním dotace." },
+  { q: "Platí se za konzultaci nebo srovnání?", a: "Ne. Audit spotřeby, srovnání trhu i přechod dodavatele jsou pro vás zdarma. Martin je odměňován dodavatelem nebo z projektové marže při větších zakázkách (solár, tepelné čerpadlo)." },
+];
 
 export default function Energie() {
   return (
-    <ServicePage
-      title="Energie"
-      subtitle="Energetické poradenství"
-      heroImage="https://images.unsplash.com/flagged/photo-1566838616631-f2618f74a6a2?w=1400&h=700&fit=crop&auto=format"
-      heroImageAlt="Rodinný dům se solárními panely"
-      tagline="Elektřina, plyn, solár — snížíme vaše zálohy a najdeme tarif, který vám skutečně sedí."
-      intro="Energie jsou pro průměrnou domácnost výdaj 30–60 000 Kč ročně. Přitom většina domácností platí o 20–40 % více, než by musela — buď proto, že nikdy nepřešly k levnějšímu dodavateli, nebo proto, že mají nevhodný tarif. Já vám ukážu, kde jsou peníze a jak je dostat zpět."
-      forWhom={[
-        { title: "Přeplácíte za elektřinu nebo plyn", text: "Máte pocit, že vaše zálohy jsou vysoké, ale nevíte proč? Projdu s vámi faktury a zjistím, kde je problém." },
-        { title: "Chcete přejít na jiného dodavatele", text: "Přechod dodavatele je jednodušší, než si myslíte — a může ušetřit tisíce. Porovnám nabídky za vás." },
-        { title: "Uvažujete o solárních panelech", text: "Fotovoltaika se dnes vrátí za 6–10 let a kombinuje se s dotacemi. Pomůžu vybrat dodavatele a vyřídit vše od A do Z." },
-        { title: "Chcete tepelné čerpadlo", text: "Přechod z plynu nebo elektrokotle na tepelné čerpadlo je velká investice. Spočítám vám návratnost a pomohu s dotací." },
-        { title: "Máte firmu nebo pronajímáte", text: "Firemní odběry i pronajaté nemovitosti mají jiné tarify a jiný potenciál úspor. Mám s nimi zkušenosti." },
-        { title: "Stěhujete se", text: "Nová smlouva od začátku — postarám se, abyste dostali hned od prvního dne výhodné podmínky." },
-      ]}
-      problem="Energetický trh je záměrně nepřehledný. Desítky dodavatelů, stovky tarifů, skryté poplatky a podmínky psané drobným písmem. Naprostá většina domácností setrvává u původního dodavatele roky — ne proto, že je nejlevnější, ale proto, že nemají čas to řešit. Já tento trh sleduji každý den."
-      steps={[
-        { number: "1", title: "Audit spotřeby", text: "Přijedu za vámi a projdeme vaše faktury a smlouvy. Zjistím váš skutečný odběr, tarif a co za něj platíte." },
-        { number: "2", title: "Porovnání trhu", text: "Porovnám nabídky na trhu — elektřina, plyn, případně kombinace s tepelným čerpadlem nebo solárními panely." },
-        { number: "3", title: "Doporučení a výběr", text: "Dostanete jasné číslo: kolik ušetříte a jak. Nenutím k žádnému konkrétnímu dodavateli — vybíráme spolu." },
-        { number: "4", title: "Přechod bez starostí", text: "Celý přechod zařídím za vás — od výpovědi stávající smlouvy po aktivaci nové. Vy nemusíte dělat nic." },
-      ]}
-      savings={[
-        { name: "Vladimír a Hana K.", location: "Karlovy Vary", situation: "Rodinný dům 200 m², tarif D25d, odběr 9 800 kWh/rok. Stávající dodavatel od roku 2019 bez změny.", result: "Přechod k výhodnějšímu dodavateli + optimalizace tarifu.", amount: "Úspora 9 200 Kč/rok" },
-        { name: "Michal T.", location: "Mariánské Lázně", situation: "Instalace fotovoltaiky 8 kWp + baterie 10 kWh na rodinném domě. Kombinace s dotací NZÚ.", result: "Dotace 85 000 Kč, roční úspora na energiích 22 000 Kč. Návratnost 6,5 roku.", amount: "Dotace + 22 000 Kč/rok" },
-        { name: "Jana S.", location: "Ostrov", situation: "Bytový dům, přechod ze sdružené dodávky na individuální smlouvy pro každý byt.", result: "Přechod k dodavateli s pevnou cenou. Každý nájemník ušetřil průměrně 3 400 Kč ročně.", amount: "3 400 Kč/byt/rok" },
-      ]}
-      faq={[
-        { q: "Je přechod dodavatele rizikový?", a: "Ne. Přechod je ze zákona regulovaný, distribuce elektřiny zůstává stejná, mění se jen obchodní dodavatel. V praxi se liší jen číslo faktury a výše zálohy. Fyzicky se na nic nesahá." },
-        { q: "Jak dlouho trvá přechod?", a: "Standardní přechod trvá 2–3 měsíce od podpisu smlouvy. Během té doby platíte starému dodavateli. Po skončení smlouvy se přechod dokončí automaticky." },
-        { q: "Vyplatí se dnes fotovoltaika?", a: "Záleží na domě, spotřebě a dostupné dotaci. Průměrně se investice vrátí za 6–10 let. S dotací Nová zelená úsporám (až 200 000 Kč na fotovoltaiku) je návratnost kratší. Konkrétní propočet udělám zdarma." },
-        { q: "Mohu přejít, když mám pevnou smlouvu?", a: "Záleží na podmínkách smlouvy. Většina smluv má výpovědní lhůtu 3 měsíce nebo poplatek za předčasné ukončení. Projdu smlouvu a řeknu vám, co to obnáší." },
-        { q: "Pomůžete i s tepelným čerpadlem?", a: "Ano. Tepelná čerpadla jsou dnes součástí programu Nová zelená úsporám. Pomohu s výběrem typu (vzduch-voda, země-voda), dodavatele i podáním dotace." },
-      ]}
-      serviceDefault="Energie (elektřina, plyn, solár)"
-    />
+    <div>
+      <ServiceHero
+        category="ENERGIE A ÚSPORY"
+        line1="Energie levněji"
+        italic="a bez starostí."
+        subtitle="Elektřina, plyn, fotovoltaika nebo tepelné čerpadlo — Martin porovná trh, zařídí přechod a vyřídí dotaci. Průměrná úspora domácnosti je 8 000–12 000 Kč ročně."
+        heroImage="https://images.unsplash.com/flagged/photo-1566838616631-f2618f74a6a2?w=1400&h=600&fit=crop&auto=format"
+        heroImageAlt="Rodinný dům se solárními panely"
+      />
+
+      <StatsStrip stats={[
+        { value: "9 200 Kč", label: "průměrná roční úspora", sub: "při optimalizaci tarifu a dodavatele" },
+        { value: "6–10 let", label: "návratnost fotovoltaiky", sub: "s dotací NZÚ Light ještě kratší" },
+        { value: "200 000 Kč", label: "max. dotace NZÚ Light", sub: "na fotovoltaiku s baterií" },
+        { value: "0 Kč", label: "cena konzultace", sub: "audit spotřeby a srovnání zdarma" },
+      ]} />
+
+      {/* OBLASTI */}
+      <section className="py-16 md:py-20 bg-white">
+        <div className="max-w-6xl mx-auto px-6">
+          <span className="inline-block text-accent text-xs font-semibold tracking-widest uppercase mb-4">OBLASTI</span>
+          <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-3" style={{ fontFamily: "'Playfair Display', serif" }}>
+            S čím konkrétně Martin pomůže
+          </h2>
+          <p className="text-muted-foreground text-lg mb-10 max-w-2xl">Od srovnání tarifů po kompletní realizaci solárního systému — vždy s důrazem na reálnou úsporu.</p>
+          <div className="grid sm:grid-cols-2 gap-4">
+            {AREAS.map((item, i) => (
+              <div key={i} className="bg-background rounded-2xl border border-border p-6 flex gap-4">
+                <div className="shrink-0 w-10 h-10 rounded-xl bg-accent/10 flex items-center justify-center">{item.icon}</div>
+                <div>
+                  <h3 className="font-semibold text-foreground mb-1.5">{item.title}</h3>
+                  <p className="text-muted-foreground text-sm leading-relaxed">{item.text}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <QuoteStrip
+        quote="Energetický trh je záměrně nepřehledný. Většina domácností přeplácí — ne proto, že nechtějí šetřit, ale proto, že nemají čas to řešit."
+        attribution="Martin Jindra, energetický poradce"
+      />
+
+      <ProcessSection
+        title="Jak Martin postupuje"
+        steps={STEPS}
+      />
+
+      {/* PŘÍPAD Z PRAXE */}
+      <section className="py-16 md:py-20 bg-background">
+        <div className="max-w-6xl mx-auto px-6">
+          <div className="grid md:grid-cols-2 gap-12 items-center">
+            <div>
+              <span className="inline-block text-accent text-xs font-semibold tracking-widest uppercase mb-4">PŘÍKLADY Z PRAXE</span>
+              <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-8" style={{ fontFamily: "'Playfair Display', serif" }}>
+                Reálné výsledky klientů
+              </h2>
+              <div className="space-y-6">
+                {[
+                  {
+                    title: "Vladimír a Hana K., Karlovy Vary",
+                    text: "Rodinný dům, odběr 9 800 kWh/rok, stávající dodavatel od roku 2019. Přechod + optimalizace tarifu → úspora 9 200 Kč/rok.",
+                  },
+                  {
+                    title: "Michal T., Mariánské Lázně",
+                    text: "Fotovoltaika 8 kWp + baterie 10 kWh. Dotace NZÚ 85 000 Kč, roční úspora 22 000 Kč. Návratnost 6,5 roku.",
+                  },
+                  {
+                    title: "Jana S., Ostrov",
+                    text: "Přechod bytového domu ze sdružené dodávky na individuální smlouvy. Každý nájemník ušetřil průměrně 3 400 Kč ročně.",
+                  },
+                ].map((item, i) => (
+                  <div key={i} className="flex gap-4">
+                    <CheckCircle size={17} className="text-accent shrink-0 mt-0.5" />
+                    <div>
+                      <h3 className="font-semibold text-foreground text-sm mb-1">{item.title}</h3>
+                      <p className="text-muted-foreground text-sm leading-relaxed">{item.text}</p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+            <div className="rounded-3xl overflow-hidden bg-muted aspect-[4/3]">
+              <img
+                src="https://images.unsplash.com/photo-1509391366360-2e959784a276?w=700&h=525&fit=crop&auto=format"
+                alt="Solární panely na střeše"
+                className="w-full h-full object-cover"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <TestimonialSection
+        quote="Martin projel naše faktury a zjistil, že platíme špatný tarif. Přešli jsme k jinému dodavateli a ušetříme skoro 10 000 Kč ročně. Celé to trvalo jeden telefonát a jeden podpis."
+        name="Vladimír a Hana K. — Karlovy Vary"
+        detail="Optimalizace energie, 2024"
+      />
+
+      <section id="faq" className="py-16 md:py-20 bg-white">
+        <div className="max-w-4xl mx-auto px-6">
+          <span className="inline-block text-accent text-xs font-semibold tracking-widest uppercase mb-4">ČASTÉ OTÁZKY</span>
+          <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-10" style={{ fontFamily: "'Playfair Display', serif" }}>
+            Na co se klienti ptají nejčastěji
+          </h2>
+          <FAQAccordion items={FAQ} />
+        </div>
+      </section>
+
+      <section id="kontakt">
+        <ContactSection
+          title="Zjistěte, kde přeplácíte."
+          text="Napište nebo zavolejte. Martin přijede za vámi a projde faktury přímo u vás."
+          placeholder="Napište, co chcete řešit — elektřina, plyn, fotovoltaika nebo tepelné čerpadlo."
+          serviceDefault="Energie — audit spotřeby"
+        />
+      </section>
+    </div>
   );
 }

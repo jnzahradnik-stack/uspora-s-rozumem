@@ -1,42 +1,147 @@
-import ServicePage from "../../components/ServicePage";
+import { Shield, HeartPulse, Car, Home } from "lucide-react";
+import { ServiceHero, StatsStrip, QuoteStrip, ProcessSection, TestimonialSection, FAQAccordion, ContactSection } from "../../components/ServicePage";
+
+const INSURANCE_TYPES = [
+  {
+    icon: <HeartPulse size={20} className="text-accent" />,
+    title: "Životní pojištění",
+    text: "Chrání vaši rodinu, pokud by se vám stalo něco vážného. Martin nastaví krytí přesně podle vašeho příjmu a životní situace — ne jen proto, aby vám pojišťovna zaplatila provizi.",
+  },
+  {
+    icon: <Shield size={20} className="text-accent" />,
+    title: "Pojištění majetku",
+    text: "Dům, byt nebo chalupa — pojistná hodnota musí odpovídat realitě. Podpojistění je nejčastější chyba. Martin zkontroluje, zda máte pojistné nastaveno správně.",
+  },
+  {
+    icon: <Car size={20} className="text-accent" />,
+    title: "Pojištění vozidla",
+    text: "Povinné ručení i havarijní pojištění — Martin srovná nabídky desítek pojišťoven a doporučí nejlepší poměr ceny a krytí pro váš vůz a způsob využití.",
+  },
+  {
+    icon: <Home size={20} className="text-accent" />,
+    title: "Podnikatelské pojištění",
+    text: "OSVČ i firmy — pojištění odpovědnosti, přerušení provozu nebo vybavení. Podnikatelské riziko je jiné než osobní. Martin ho zná a nastaví ochranu na míru.",
+  },
+];
+
+const STEPS = [
+  { title: "Analýza stávajících smluv", text: "Martin projde všechny vaše stávající smlouvy a upozorní na mezery, duplicity nebo předražené produkty. Bezplatně, bez závazku." },
+  { title: "Návrh optimálního krytí", text: "Na základě vaší situace navrhne konkrétní pojistné produkty s parametry. Vždy vysvětlí, co kryjete a co ne." },
+  { title: "Srovnání pojišťoven", text: "Martin pracuje s nabídkami všech hlavních pojišťoven na českém trhu. Vybere tu, která nabízí nejlepší krytí za váš rozpočet." },
+  { title: "Vyřízení a servis", text: "Smlouvu sjednáme rychle — a Martin zůstává po boku i v případě pojistné události. Víte, na koho se obrátit, ne jen na call centrum." },
+];
+
+const FAQ = [
+  { q: "Platí se za revizi smluv nebo konzultaci?", a: "Ne. Kompletní revize stávajících pojistných smluv i konzultace jsou zdarma. Martin je odměňován pojišťovnou při sjednání — pro vás jsou služby bez poplatku." },
+  { q: "Jak poznám, že jsem podpojistěný/á?", a: "Podpojistění znamená, že pojistná hodnota ve smlouvě je nižší než skutečná hodnota majetku. V případě pojistné události pak pojišťovna krátí plnění. Martin zkontroluje vaši smlouvu a upozorní na případná rizika." },
+  { q: "Jak funguje pojišťovací zprostředkovatel — je to pro mě výhodné?", a: "Zprostředkovatel jako Martin srovnává nabídky více pojišťoven najednou. Na rozdíl od pojišťovacího agenta konkrétní pojišťovny není vázán jedinou nabídkou. To znamená lepší podmínky pro vás." },
+  { q: "Co dělám, když mám pojistnou událost?", a: "Zavolejte Martinovi — pomůže s nahlášením, vyplněním formulářů a komunikací s pojišťovnou. Nejste na to sami. Tento servis je součástí spolupráce." },
+  { q: "Jak rychle dostanu novou smlouvu?", a: "Standardně do 24 hodin od schválení. U pojišťoven, se kterými Martin pravidelně pracuje, je proces velmi rychlý — zejména u pojištění majetku nebo vozidla." },
+  { q: "Mohu přejít k jiné pojišťovně v průběhu pojistného roku?", a: "U většiny produktů lze smlouvu vypovědět k výročnímu datu. U povinného ručení jsou možnosti flexibilnější. Martin zkontroluje vaši aktuální situaci a doporučí optimální postup." },
+];
 
 export default function Pojisteni() {
   return (
-    <ServicePage
-      title="Pojištění"
-      subtitle="Pojišťovací poradenství"
-      heroImage="https://images.unsplash.com/photo-1713942590368-09cfc6ae94ce?w=1400&h=700&fit=crop&crop=top&auto=format"
-      heroImageAlt="Rodina — ochrana a jistota"
-      tagline="Audit smluv, který odhalí přeplácení i nebezpečné mezery v krytí vašeho majetku a zdraví."
-      intro="Průměrná česká domácnost platí ročně 40–80 000 Kč na pojistném. Přitom velká část z toho jsou duplicity, zastaralé produkty nebo krytí, které v případě škody stejně nevyplatí to, co čekáte. Dělám audit pojistného portfolia — a výsledkem je vždy buď úspora, nebo lepší ochrana za stejné peníze."
-      forWhom={[
-        { title: "Nevíte, co máte pojištěné", text: "Máte smlouvy od různých pojišťoven a nevíte, co přesně kryjí? Udělám z toho přehled a řeknu vám, kde jsou mezery." },
-        { title: "Platíte pojistky roky bez revize", text: "Pojistky uzavřené před 5–10 lety dnes neodpovídají hodnotě majetku ani životní situaci. Revize odhalí, kde přeplácíte." },
-        { title: "Zakládáte rodinu nebo kupujete nemovitost", text: "Nová situace = nové potřeby. Pomohu nastavit ochranu pro celou rodinu — rizikové životní, nemovitost, vozidlo." },
-        { title: "Chcete levnější povinné ručení", text: "Porovnám nabídky pojišťoven na trhu. Rozdíly v ceně povinného ručení za stejné vozidlo mohou být 3 000–6 000 Kč ročně." },
-        { title: "Máte firmu nebo podnikáte", text: "Pojištění odpovědnosti, majetku nebo vozového parku — firemní pojistky mají jiná pravidla a větší prostor pro optimalizaci." },
-        { title: "Chcete jistotu pro případ nemoci nebo úrazu", text: "Úrazové a životní pojištění má smysl, jen pokud je nastaveno správně. Projdeme podmínky a případně nastavíme lépe." },
-      ]}
-      problem="Pojišťovnictví je obor, kde klienti obvykle zjistí problém až ve chvíli škodné události — a tehdy bývá pozdě. Smlouvy jsou psány složitým jazykem, výluky jsou zakopány hluboko v pojistných podmínkách a pojišťovací poradci mají tendenci prodávat produkty s nejvyšší provizí, ne s nejlepším krytím. Já pracuji pro klienta, ne pro pojišťovnu."
-      steps={[
-        { number: "1", title: "Sběr smluv a audit", text: "Shromáždíme všechny vaše pojistné smlouvy. Projdu každou z nich — co kryje, co nekryje, jaká je výše krytí a jak odpovídá aktuální hodnotě majetku." },
-        { number: "2", title: "Identifikace problémů", text: "Hledám duplicity (stejné riziko pojištěné dvakrát), mezery (riziko bez krytí) a předražení (platíte víc, než odpovídá tržní ceně)." },
-        { number: "3", title: "Porovnání trhu", text: "Pro každou oblast porovnám nabídky pojišťoven. Hledám optimální poměr ceny a rozsahu krytí — ne jen nejlevnější variantu." },
-        { number: "4", title: "Nové smlouvy a přechod", text: "Připravím nové smlouvy, vysvětlím každý dokument a zařídím přechod nebo ukončení stávajících smluv bez výpadku krytí." },
-      ]}
-      savings={[
-        { name: "Tomáš B.", location: "Cheb", situation: "3 pojistné smlouvy u 3 různých pojišťoven uzavřené v různých obdobích. Duplicitní krytí domácnosti a vozidla.", result: "Konsolidace na 2 smlouvy, odstranění duplicit, přechod k výhodnější pojišťovně.", amount: "Úspora 4 800 Kč/rok" },
-        { name: "Martina a Lukáš V.", location: "Karlovy Vary", situation: "Pojištění nemovitosti na 3,5 mil. Kč, skutečná pojistná hodnota po rekonstrukci 5,2 mil. Kč. Podpojištění odhaleno při auditu.", result: "Navýšení krytí o 1,7 mil. Kč za navýšení pojistného o 1 400 Kč/rok.", amount: "Ochrana za 1 400 Kč navíc" },
-        { name: "Jan H.", location: "Sokolov", situation: "Povinné ručení + havarijní u původní pojišťovny od roku 2018. Cena každý rok rostla.", result: "Přechod k jiné pojišťovně, stejné nebo lepší podmínky.", amount: "Úspora 5 200 Kč/rok" },
-      ]}
-      faq={[
-        { q: "Kolik stojí audit pojistného portfolia?", a: "Audit je pro vás zdarma. Jsem vázaný zprostředkovatel Broker Trust a.s. — odměnu dostávám od pojišťovny při uzavření nebo převodu smlouvy. Vaše pojistné se tím nezvyšuje." },
-        { q: "Mohu ukončit pojistku před koncem pojistného roku?", a: "Ano, zákon dává klientovi právo smlouvu vypovědět ke konci pojistného roku s výpovědní lhůtou 6 týdnů. Existují i jiné zákonné důvody pro okamžité ukončení (zdražení pojistného, škodná událost). Konkrétní situaci projdeme." },
-        { q: "Co je podpojištění a proč je nebezpečné?", a: "Podpojištění nastane, když pojistná částka je nižší než skutečná hodnota majetku. V případě škody pak pojišťovna vyplatí jen poměrnou část náhrady. U nemovitostí je to velmi časté — hodnoty rostou, smlouvy ne." },
-        { q: "Jak vybíráte pojišťovnu?", a: "Porovnávám nabídky z celého trhu podle rozsahu krytí, výše pojistného a kvality likvidace škod (jak rychle a ochotně pojišťovna platí). Nejlevnější varianta není vždy nejlepší." },
-        { q: "Pomůžete i s pojištěním pro firmu?", a: "Ano. Firemní pojišťovnictví zahrnuje pojištění odpovědnosti za škodu, majetku, vozového parku nebo přerušení provozu. Každá firma má jiné potřeby — proberu s vámi konkrétní situaci." },
-      ]}
-      serviceDefault="Pojištění"
-    />
+    <div>
+      <ServiceHero
+        category="POJIŠTĚNÍ"
+        line1="Pojištění, které"
+        italic="skutečně chrání."
+        subtitle="Přineste smlouvy — projdeme je spolu. Martin odhalí mezery, duplicity i přeplacené produkty. Pak nastaví ochranu přesně na míru vaší situace."
+        heroImage="https://images.unsplash.com/photo-1450101499163-c8848c66ca85?w=1400&h=600&fit=crop&auto=format"
+        heroImageAlt="Pojistné dokumenty na stole"
+      />
+
+      <StatsStrip stats={[
+        { value: "3 200 Kč", label: "průměrná roční úspora", sub: "při přechodu na optimálnější smlouvy" },
+        { value: "100%", label: "klientů dostalo návrh", sub: "revize smluv vždy přinesla doporučení" },
+        { value: "24 h", label: "doba vyřízení smlouvy", sub: "od schválení po platnou smlouvu" },
+        { value: "0 Kč", label: "cena konzultace", sub: "revize i sjednání vždy zdarma" },
+      ]} />
+
+      {/* TYPY POJIŠTĚNÍ */}
+      <section className="py-16 md:py-20 bg-white">
+        <div className="max-w-6xl mx-auto px-6">
+          <span className="inline-block text-accent text-xs font-semibold tracking-widest uppercase mb-4">OBLASTI</span>
+          <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-3" style={{ fontFamily: "'Playfair Display', serif" }}>
+            Pojišťujeme, co je pro vás důležité
+          </h2>
+          <p className="text-muted-foreground text-lg mb-10 max-w-2xl">Životní, majetkové i podnikatelské pojištění — vždy s důrazem na skutečnou ochranu, ne jen na papír.</p>
+          <div className="grid sm:grid-cols-2 gap-4">
+            {INSURANCE_TYPES.map((item, i) => (
+              <div key={i} className="bg-background rounded-2xl border border-border p-6 flex gap-4">
+                <div className="shrink-0 w-10 h-10 rounded-xl bg-accent/10 flex items-center justify-center">{item.icon}</div>
+                <div>
+                  <h3 className="font-semibold text-foreground mb-1.5">{item.title}</h3>
+                  <p className="text-muted-foreground text-sm leading-relaxed">{item.text}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <QuoteStrip
+        quote="Většina lidí si myslí, že pojištění je výdaj. Správně nastavené pojištění je jistota — pro vás i vaši rodinu."
+        attribution="Martin Jindra, finanční poradce"
+      />
+
+      <ProcessSection
+        title="Jak spolupráce probíhá"
+        steps={STEPS}
+      />
+
+      {/* DONESTE SMLOUVY */}
+      <section className="py-16 md:py-20 bg-background">
+        <div className="max-w-6xl mx-auto px-6">
+          <div className="grid md:grid-cols-2 gap-12 items-center">
+            <div className="rounded-3xl overflow-hidden bg-muted aspect-[4/3] order-last md:order-first">
+              <img
+                src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=700&h=525&fit=crop&auto=format"
+                alt="Pojistné smlouvy"
+                className="w-full h-full object-cover"
+              />
+            </div>
+            <div>
+              <span className="inline-block text-accent text-xs font-semibold tracking-widest uppercase mb-4">REVIZE SMLUV</span>
+              <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-6" style={{ fontFamily: "'Playfair Display', serif" }}>
+                Doneste smlouvy.<br />Projdeme je spolu.
+              </h2>
+              <p className="text-muted-foreground leading-relaxed mb-6">
+                Mnoho klientů přijde s pojistkami, které uzavřeli před lety a nikdy nerevidovali. Zjistí pak, že platili za dvě podobné pojistky, nebo naopak měli mezery v krytí, které by je stály desetitisíce.
+              </p>
+              <p className="text-muted-foreground leading-relaxed">
+                Martin projde každou smlouvu, porovná podmínky a navrhne konkrétní kroky. Celé zdarma — a bez tlaku na změnu.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <TestimonialSection
+        quote="Martin mi prošel tři pojistné smlouvy, které jsem měl roky u různých pojišťoven. Dvě zrušil jako zbytečné duplicity a sjednal jednu komplexní — ušetřím 2 900 Kč ročně a mám lepší krytí."
+        name="Michal V. — Ostrov"
+        detail="Revize a optimalizace pojistného portfolia, 2024"
+      />
+
+      <section id="faq" className="py-16 md:py-20 bg-white">
+        <div className="max-w-4xl mx-auto px-6">
+          <span className="inline-block text-accent text-xs font-semibold tracking-widest uppercase mb-4">ČASTÉ OTÁZKY</span>
+          <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-10" style={{ fontFamily: "'Playfair Display', serif" }}>
+            Na co se klienti ptají nejčastěji
+          </h2>
+          <FAQAccordion items={FAQ} />
+        </div>
+      </section>
+
+      <section id="kontakt">
+        <ContactSection
+          title="Doneste smlouvy. Projdeme je spolu."
+          text="Napište nebo zavolejte. Martin přijede za vámi nebo se potkáme online — záleží na vás."
+          placeholder="Napište, jaké pojistky máte nebo co chcete pojistit."
+          serviceDefault="Pojištění — revize smluv"
+        />
+      </section>
+    </div>
   );
 }
