@@ -1,0 +1,11 @@
+{
+  "title": "UsporaSrozumem V2",
+  "description": "This web application enhances user engagement by providing a streamlined layout, clear service descriptions, and personal storytelling to effectively communicate value.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}
