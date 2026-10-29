@@ -145,8 +145,8 @@ export default function About() {
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {VALUES.map((v) => (
               <div key={v.title} className="bg-white/5 rounded-2xl p-6 border border-white/10 hover:bg-white/8 transition-colors">
-                <div className="w-10 h-10 rounded-xl bg-accent/20 flex items-center justify-center mb-5">
-                  <v.icon size={18} className="text-accent" />
+                <div className="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center mb-5">
+                  <v.icon size={18} style={{ color: "#a8d5b8" }} />
                 </div>
                 <h3 className="font-semibold text-white mb-3">{v.title}</h3>
                 <p className="text-white/60 text-sm leading-relaxed">{v.text}</p>

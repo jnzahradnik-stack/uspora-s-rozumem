@@ -249,7 +249,7 @@ export default function Home() {
                   Zavolejte mi. Řeknete mi, co vás trápí, a já vám řeknu, kde má smysl začít.
                 </p>
               </div>
-              <a href="tel:+420606688288" className="mt-6 flex items-center gap-2 text-accent font-semibold text-sm hover:text-accent/80 transition-colors">
+              <a href="tel:+420606688288" className="mt-6 flex items-center gap-2 font-semibold text-sm transition-colors" style={{ color: "#a8d5b8" }}>
                 <Phone size={15} /> 606 688 288
               </a>
             </div>

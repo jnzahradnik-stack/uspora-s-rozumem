@@ -128,7 +128,7 @@ export default function ServicePage({
       <section className="py-16 bg-[#14233a]">
         <div className="max-w-6xl mx-auto px-6">
           <div className="max-w-3xl">
-            <span className="inline-block text-accent/80 text-xs font-semibold tracking-widest uppercase mb-4">Proč to řeším</span>
+            <span className="inline-block text-white/50 text-xs font-semibold tracking-widest uppercase mb-4">Proč to řeším</span>
             <h2 className="text-3xl md:text-4xl font-bold text-white mb-6" style={{ fontFamily: "'Playfair Display', serif" }}>
               Jaký problém řeší?
             </h2>

@@ -48,7 +48,7 @@ export default function Layout() {
             <img
               src={logoWhite}
               alt="Úspora s rozumem"
-              className={`h-8 w-auto transition-all ${(scrolled || !isHome) ? "brightness-0" : "brightness-100"}`}
+              className={`h-11 w-auto transition-all ${(scrolled || !isHome) ? "brightness-0" : "brightness-100"}`}
             />
           </Link>
 
