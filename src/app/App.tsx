@@ -2,6 +2,7 @@ import { useState, useEffect, useRef } from "react";
 import { Zap, Home, Shield, Phone, Mail, MapPin, ChevronRight, Menu, X, ArrowRight, CheckCircle, Star, TrendingDown, Users, Award, Clock } from "lucide-react";
 import { ImageWithFallback } from "@/app/components/figma/ImageWithFallback";
 import martinPhoto from "@/imports/DSC_7690-1.jpg";
+import logoWhite from "@/imports/logo_usporasrozumem_w.png";
 
 const NAV_LINKS = [
   { label: "Služby", href: "#sluzby" },
@@ -116,16 +117,12 @@ export default function App() {
         }`}
       >
         <div className="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
-          <a href="#" onClick={(e) => { e.preventDefault(); window.scrollTo({ top: 0, behavior: "smooth" }); }} className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-full bg-accent flex items-center justify-center">
-              <TrendingDown size={16} className="text-white" />
-            </div>
-            <span
-              className={`font-semibold text-sm tracking-wide ${scrolled ? "text-foreground" : "text-white"}`}
-              style={{ fontFamily: "'DM Sans', sans-serif" }}
-            >
-              Úspora s rozumem
-            </span>
+          <a href="#" onClick={(e) => { e.preventDefault(); window.scrollTo({ top: 0, behavior: "smooth" }); }}>
+            <img
+              src={logoWhite}
+              alt="Úspora s rozumem"
+              className={`h-8 w-auto transition-all ${scrolled ? "brightness-0" : "brightness-100"}`}
+            />
           </a>
 
           <nav className="hidden md:flex items-center gap-8">
@@ -663,11 +660,8 @@ export default function App() {
         <div className="max-w-6xl mx-auto px-6">
           <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
             <div>
-              <div className="flex items-center gap-2.5 mb-3">
-                <div className="w-7 h-7 rounded-full bg-accent flex items-center justify-center">
-                  <TrendingDown size={14} className="text-white" />
-                </div>
-                <span className="font-semibold text-sm tracking-wide">Úspora s rozumem</span>
+              <div className="mb-4">
+                <img src={logoWhite} alt="Úspora s rozumem" className="h-8 w-auto" />
               </div>
               <p className="text-white/50 text-xs max-w-xs leading-relaxed">
                 Martin Jindra — vázaný zprostředkovatel pojištění (Broker Trust a.s.) a úvěrů (GOLEM FINANCE s.r.o.).
