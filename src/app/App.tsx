@@ -72,10 +72,10 @@ const TESTIMONIALS = [
 ];
 
 const WHY_ITEMS = [
-  { icon: CheckCircle, title: "Nezávislý poradce", text: "Nejsem svázán s žádnou bankou ani pojišťovnou. Vybírám vždy to nejlepší pro vás, ne pro mě." },
-  { icon: Award, title: "Certifikovaný odborník", text: "Vázaný agent GOLEM FINANCE a Broker Trust. Všechna doporučení jsou ze zákona v zájmu klienta." },
-  { icon: Users, title: "Osobní přístup", text: "Každý klient je jiný. Žádné šablony, žádné balíčky. Řešení šité na míru vaší situaci." },
-  { icon: TrendingDown, title: "Výsledky měřitelné v Kč", text: "Každou konzultaci zakončíme konkrétním číslem — o kolik ušetříte a kdy se to projeví na vašem účtu." },
+  { icon: Users, title: "Osobní", subtitle: "Jeden člověk, jedna tvář, jedna zodpovědnost.", text: "Martinova tvář je jeho značka. Ne logo, ne abstraktní agentura. Víte přesně, komu věříte svěřujete své finance." },
+  { icon: Home, title: "Komplexní", subtitle: "Všechny finance rodiny na jednom místě.", text: "Martin neřeší jen hypotéky nebo jen energie. Řeší celý rodinný rozpočet — nemusíte obcházet tři různé lidi." },
+  { icon: CheckCircle, title: "Transparentní", subtitle: "Žádné skryté háčky, žádný tlak.", text: "První konzultace zdarma, jasné vysvětlení odměny, žádné agresivní taktiky. V tomto oboru je otevřenost sama o sobě výjimkou." },
+  { icon: TrendingDown, title: "Měřitelný výsledek", subtitle: "Místo slibů vám ukážeme čísla.", text: "Každou konzultaci zakončíme konkrétní částkou — o kolik ušetříte a kdy se to projeví na vašem účtu." },
 ];
 
 function StarRating({ count }: { count: number }) {
@@ -179,25 +179,26 @@ export default function App() {
         <div className="relative z-10 w-full md:w-[55%] bg-[#14233a] flex flex-col justify-center px-8 md:px-16 lg:px-20 pt-24 pb-16">
           <div className="max-w-xl">
             <span className="inline-block text-white/60 text-xs font-semibold tracking-widest uppercase mb-6 border border-white/20 px-3 py-1.5 rounded-full">
-              Nezávislý finanční a energetický poradce
+              Martin Jindra — nezávislý poradce
             </span>
             <h1
-              className="text-white text-4xl md:text-5xl lg:text-6xl font-bold leading-tight mb-6"
-              style={{ fontFamily: "'Playfair Display', serif" }}
+              className="text-white text-4xl md:text-5xl lg:text-[52px] font-bold leading-tight mb-6"
+              style={{ fontFamily: "'Playfair Display', serif", lineHeight: "1.15" }}
             >
-              Energie. Hypotéka.<br />
-              <em className="not-italic" style={{ color: "#a8d5b8" }}>Pojištění. S rozumem.</em>
+              Zbavíme vás nejistoty<br />
+              a ukážeme vám,<br />
+              <em className="not-italic" style={{ color: "#a8d5b8" }}>kde zbytečně přeplácíte.</em>
             </h1>
             <p className="text-white/70 text-lg leading-relaxed mb-8 max-w-md">
-              Energie, hypotéka, pojištění — tři oblasti, kde české domácnosti zbytečně přeplácejí.
-              Pomohu vám to změnit. Osobně, konkrétně, bez zbytečné byrokracie.
+              Přijedu za vámi, projdeme vaše finance a řeknu vám na rovinu, kde a o kolik ušetříte.
+              Bez žargonu, bez tlaku, bez skrytých háčků.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 mb-10">
               <button
                 onClick={() => scrollTo("#kontakt")}
                 className="flex items-center justify-center gap-2 bg-accent text-white px-7 py-4 rounded-full font-semibold text-base hover:bg-accent/90 transition-all hover:gap-3"
               >
-                Chci bezplatnou konzultaci
+                Konzultace zdarma — přijedu za vámi
                 <ArrowRight size={18} />
               </button>
               <a
@@ -278,17 +279,17 @@ export default function App() {
                 Martin Jindra
               </h2>
               <p className="text-muted-foreground text-lg leading-relaxed mb-4">
-                Před devíti lety jsem začal jako energetický konzultant, protože jsem viděl, kolik lidí zbytečně platí za energie jen proto, že nemají čas nebo chuť se v tom orientovat. Postupně jsem přidal hypotéky a pojištění — oblasti, kde jsou ztráty ještě větší.
+                Nejsem „další finanční poradce". Jsem průvodce, který za vámi přijede domů na kávu, projde s vámi složku papírů a řekne vám, kde zbytečně platíte. Přes energie, hypotéku i pojištění — celý rodinný rozpočet na jednom místě, s jedním člověkem.
               </p>
               <p className="text-muted-foreground text-lg leading-relaxed mb-8">
-                Dnes pomáhám rodinám v Karlovarském kraji a okolí. Nejsem pobočka banky ani pojišťovny. Jsem člověk, který si sedí s klientem ke stolu, projde jeho situaci a řekne mu na rovinu, kde a o kolik může ušetřit.
+                Za devět let v oboru jsem pomohl přes 600 rodinám v Karlovarském kraji. Nejsem svázán s žádnou bankou ani pojišťovnou — vybírám vždy to nejlepší pro klienta, ne pro mě. A první konzultace je vždy zdarma, bez závazků.
               </p>
               <div className="grid grid-cols-2 gap-4 mb-8">
                 {[
-                  "Nezávislý — žádné svazující smlouvy",
+                  "Přijedu za vámi — žádné dojíždění",
                   "Vázaný agent Broker Trust a GOLEM FINANCE",
-                  "Konzultace bez poplatku",
-                  "Komunikace v češtině, bez finančního slangu",
+                  "První konzultace zdarma, bez závazků",
+                  "Bez žargonu — vysvětlím vše srozumitelně",
                 ].map((item) => (
                   <div key={item} className="flex items-start gap-2.5">
                     <CheckCircle size={16} className="text-accent mt-0.5 shrink-0" />
@@ -301,7 +302,7 @@ export default function App() {
                   onClick={() => scrollTo("#kontakt")}
                   className="flex items-center justify-center gap-2 bg-foreground text-white px-6 py-3.5 rounded-full font-medium hover:bg-foreground/90 transition-colors"
                 >
-                  Domluvit konzultaci
+                  Konzultace zdarma — přijedu za vámi
                   <ChevronRight size={16} />
                 </button>
                 <a
@@ -434,19 +435,21 @@ export default function App() {
           <div className="text-center mb-12">
             <span className="inline-block text-accent text-xs font-semibold tracking-widest uppercase mb-4">Proč Martin</span>
             <h2
-              className="text-4xl md:text-5xl font-bold text-foreground"
+              className="text-4xl md:text-5xl font-bold text-foreground mb-4"
               style={{ fontFamily: "'Playfair Display', serif" }}
             >
-              Nezávislý. Transparentní. Konkrétní.
+              Osobní. Komplexní. Transparentní.
             </h2>
+            <p className="text-muted-foreground text-lg max-w-xl mx-auto">Tři pilíře, na kterých stojí každá naše spolupráce.</p>
           </div>
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {WHY_ITEMS.map((item) => (
               <div key={item.title} className="bg-background rounded-2xl p-6 border border-border hover:border-accent/30 transition-colors group">
-                <div className="w-10 h-10 rounded-xl bg-accent/10 flex items-center justify-center mb-5 group-hover:bg-accent group-hover:text-white transition-colors">
+                <div className="w-10 h-10 rounded-xl bg-accent/10 flex items-center justify-center mb-5 group-hover:bg-accent transition-colors">
                   <item.icon size={18} className="text-accent group-hover:text-white transition-colors" />
                 </div>
-                <h3 className="font-semibold text-foreground mb-2">{item.title}</h3>
+                <h3 className="font-semibold text-foreground mb-1">{item.title}</h3>
+                <p className="text-accent text-xs font-medium mb-3 italic">{item.subtitle}</p>
                 <p className="text-muted-foreground text-sm leading-relaxed">{item.text}</p>
               </div>
             ))}
@@ -506,10 +509,10 @@ export default function App() {
             className="text-white text-3xl md:text-5xl font-bold mb-5 leading-tight"
             style={{ fontFamily: "'Playfair Display', serif" }}
           >
-            Zjistěte, kolik zbytečně platíte.
+            Přijedu za vámi.<br />Projdeme to spolu. Ušetříte.
           </h2>
           <p className="text-white/80 text-lg mb-8 max-w-xl mx-auto">
-            Bezplatná konzultace, žádné závazky. Stačí zavolat nebo napsat — zbytek zařídím já.
+            První konzultace je vždy zdarma a bez závazků. Zavolejte nebo napište — já se ozvu do 24 hodin.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <a
@@ -543,8 +546,8 @@ export default function App() {
                 Spojte se se mnou
               </h2>
               <p className="text-muted-foreground text-lg leading-relaxed mb-10">
-                Nejrychlejší cesta je telefon. Pokud preferujete e-mail, ozvete se — odpovídám do 24 hodin.
-                Jsem k dispozici v Karlovarském kraji a okolí, konzultace možná i online.
+                Nejrychlejší cesta je telefon. Rád za vámi přijedu — v Karlovarském kraji a okolí dojíždím
+                ke klientům osobně. Konzultace je vždy zdarma a bez jakýchkoliv závazků.
               </p>
               <div className="space-y-5">
                 <a
@@ -643,7 +646,7 @@ export default function App() {
                   <ArrowRight size={16} />
                 </button>
                 <p className="text-center text-xs text-muted-foreground">
-                  Konzultace je zdarma a nezávazná. Odpovím do 24 hodin.
+                  Konzultace je zdarma, bez závazků. Přijedu za vámi. Odpovím do 24 hodin.
                 </p>
               </form>
             </div>
