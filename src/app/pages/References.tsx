@@ -205,7 +205,7 @@ export default function References() {
               { value: "600+", label: "spokojených klientů", sub: "od roku 2015" },
               { value: "38 600 Kč", label: "průměrná roční úspora", sub: "napříč všemi službami" },
               { value: "4.9 / 5", label: "hodnocení klientů", sub: "z ověřených recenzí" },
-              { value: "9 let", label: "v oboru", sub: "nepřetržitě od 2015" },
+              { value: "15+ let", label: "v oboru", sub: "nepřetržitě od 2009" },
             ].map((s) => (
               <div key={s.label} className="bg-background rounded-2xl p-6 border border-border">
                 <div className="text-3xl font-bold text-foreground mb-1" style={{ fontFamily: "'Playfair Display', serif" }}>{s.value}</div>

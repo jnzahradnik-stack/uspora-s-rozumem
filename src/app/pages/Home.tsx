@@ -7,7 +7,7 @@ import ContactForm from "../components/ContactForm";
 
 const STATS = [
   { value: "600+", label: "spokojených klientů", icon: Users },
-  { value: "9 let", label: "zkušeností v oboru", icon: Clock },
+  { value: "15+ let", label: "zkušeností v oboru", icon: Clock },
   { value: "38 600 Kč", label: "průměrná roční úspora", icon: TrendingDown },
   { value: "4.9 / 5", label: "hodnocení klientů", icon: Star },
 ];
@@ -164,7 +164,7 @@ export default function Home() {
             <div className="flex items-center gap-6 pt-6 border-t border-white/10">
               {[
                 { value: "600+", label: "klientů" },
-                { value: "9 let", label: "zkušeností" },
+                { value: "15+ let", label: "zkušeností" },
                 { value: "38 600 Kč", label: "prům. roční úspora" },
               ].map((s) => (
                 <div key={s.label}>
@@ -291,7 +291,7 @@ export default function Home() {
                 <ImageWithFallback src={martinPhoto} alt="Martin Jindra" className="w-full h-full object-cover object-top" />
               </div>
               <div className="absolute -bottom-6 -right-6 bg-accent text-white rounded-2xl px-5 py-4 shadow-xl">
-                <div className="text-2xl font-bold" style={{ fontFamily: "'Playfair Display', serif" }}>9+</div>
+                <div className="text-2xl font-bold" style={{ fontFamily: "'Playfair Display', serif" }}>15+</div>
                 <div className="text-white/80 text-xs mt-0.5">let v oboru</div>
               </div>
             </div>
@@ -304,7 +304,7 @@ export default function Home() {
                 Nejsem „další finanční poradce". Jsem průvodce, který za vámi přijede domů, projde s vámi složku papírů a řekne vám, kde zbytečně platíte. Energie, hypotéka, pojištění — celý rodinný rozpočet s jedním člověkem.
               </p>
               <p className="text-muted-foreground text-lg leading-relaxed mb-8">
-                Za devět let v oboru jsem pomohl přes 600 rodinám v Karlovarském kraji. Nejsem svázán s žádnou bankou ani pojišťovnou.
+                Za více než 15 let v oboru jsem pomohl přes 600 rodinám v Karlovarském kraji. Nejsem svázán s žádnou bankou ani pojišťovnou.
               </p>
               <div className="grid grid-cols-2 gap-3 mb-8">
                 {[
