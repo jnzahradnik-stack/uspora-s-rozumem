@@ -189,21 +189,25 @@ export default function App() {
               a ukážeme vám,<br />
               <em className="not-italic" style={{ color: "#a8d5b8" }}>kde zbytečně přeplácíte.</em>
             </h1>
-            <p className="text-white/70 text-lg leading-relaxed mb-8 max-w-md">
-              Přijedu za vámi, projdeme vaše finance a řeknu vám na rovinu, kde a o kolik ušetříte.
-              Bez žargonu, bez tlaku, bez skrytých háčků.
-            </p>
+            <div className="flex flex-wrap gap-x-5 gap-y-2 mb-8">
+              {["Bez žargonu", "Bez tlaku", "Konzultace zdarma"].map((t) => (
+                <span key={t} className="flex items-center gap-1.5 text-white/60 text-sm">
+                  <CheckCircle size={13} className="text-accent/80" />
+                  {t}
+                </span>
+              ))}
+            </div>
             <div className="flex flex-col sm:flex-row gap-4 mb-10">
               <button
                 onClick={() => scrollTo("#kontakt")}
-                className="flex items-center justify-center gap-2 bg-accent text-white px-7 py-4 rounded-full font-semibold text-base hover:bg-accent/90 transition-all hover:gap-3"
+                className="flex items-center justify-center gap-2 bg-accent text-white px-7 py-4 rounded-full font-semibold text-base hover:bg-accent/90 transition-all hover:gap-3 whitespace-nowrap"
               >
                 Konzultace zdarma — přijedu za vámi
                 <ArrowRight size={18} />
               </button>
               <a
                 href="tel:+420606688288"
-                className="flex items-center justify-center gap-2 border border-white/30 text-white px-7 py-4 rounded-full font-medium text-base hover:bg-white/10 transition-colors"
+                className="flex items-center justify-center gap-2 border border-white/30 text-white px-7 py-4 rounded-full font-medium text-base hover:bg-white/10 transition-colors whitespace-nowrap"
               >
                 <Phone size={16} />
                 606 688 288
@@ -286,7 +290,7 @@ export default function App() {
               </p>
               <div className="grid grid-cols-2 gap-4 mb-8">
                 {[
-                  "Přijedu za vámi — žádné dojíždění",
+                  "Dojíždím ke klientům osobně po Karlovarském kraji",
                   "Vázaný agent Broker Trust a GOLEM FINANCE",
                   "První konzultace zdarma, bez závazků",
                   "Bez žargonu — vysvětlím vše srozumitelně",
@@ -307,7 +311,7 @@ export default function App() {
                 </button>
                 <a
                   href="tel:+420606688288"
-                  className="flex items-center justify-center gap-2 border border-border text-foreground px-6 py-3.5 rounded-full font-medium hover:bg-muted transition-colors"
+                  className="flex items-center justify-center gap-2 border border-border text-foreground px-6 py-3.5 rounded-full font-medium hover:bg-muted transition-colors whitespace-nowrap"
                 >
                   <Phone size={15} />
                   606 688 288
