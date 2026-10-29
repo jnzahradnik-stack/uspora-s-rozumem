@@ -1,5 +1,7 @@
 import { useState, useEffect, useRef } from "react";
 import { Zap, Home, Shield, Phone, Mail, MapPin, ChevronRight, Menu, X, ArrowRight, CheckCircle, Star, TrendingDown, Users, Award, Clock } from "lucide-react";
+import { ImageWithFallback } from "@/app/components/figma/ImageWithFallback";
+import martinPhoto from "@/imports/DSC_7690-1.jpg";
 
 const NAV_LINKS = [
   { label: "Služby", href: "#sluzby" },
@@ -176,15 +178,15 @@ export default function App() {
         {/* Left — dark navy panel */}
         <div className="relative z-10 w-full md:w-[55%] bg-[#14233a] flex flex-col justify-center px-8 md:px-16 lg:px-20 pt-24 pb-16">
           <div className="max-w-xl">
-            <span className="inline-block text-accent text-xs font-semibold tracking-widest uppercase mb-6">
+            <span className="inline-block text-white/60 text-xs font-semibold tracking-widest uppercase mb-6 border border-white/20 px-3 py-1.5 rounded-full">
               Nezávislý finanční a energetický poradce
             </span>
             <h1
               className="text-white text-4xl md:text-5xl lg:text-6xl font-bold leading-tight mb-6"
               style={{ fontFamily: "'Playfair Display', serif" }}
             >
-              Ušetřete víc,<br />
-              <em className="not-italic text-accent">než čekáte.</em>
+              Energie. Hypotéka.<br />
+              <em className="not-italic" style={{ color: "#a8d5b8" }}>Pojištění. S rozumem.</em>
             </h1>
             <p className="text-white/70 text-lg leading-relaxed mb-8 max-w-md">
               Energie, hypotéka, pojištění — tři oblasti, kde české domácnosti zbytečně přeplácejí.
@@ -224,13 +226,14 @@ export default function App() {
         </div>
 
         {/* Right — photo panel */}
-        <div className="hidden md:block md:w-[45%] relative bg-[#1e3050]">
-          <img
-            src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=900&h=1100&fit=crop&crop=faces&auto=format"
+        <div className="hidden md:block md:w-[45%] relative bg-[#0f1c2e]">
+          <ImageWithFallback
+            src={martinPhoto}
             alt="Martin Jindra — finanční a energetický poradce"
-            className="absolute inset-0 w-full h-full object-cover object-top mix-blend-luminosity opacity-60"
+            className="absolute inset-0 w-full h-full object-cover object-top"
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#14233a] via-transparent to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#14233a] via-[#14233a]/20 to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#14233a]/60 via-transparent to-transparent" />
           {/* floating card */}
           <div className="absolute bottom-12 right-8 bg-white rounded-2xl shadow-2xl px-6 py-5 max-w-[240px]">
             <div className="flex items-center gap-1 mb-2">
@@ -253,10 +256,10 @@ export default function App() {
           <div className="grid md:grid-cols-2 gap-16 items-center">
             <div className="relative">
               <div className="aspect-[4/5] rounded-3xl overflow-hidden bg-muted">
-                <img
-                  src="https://images.unsplash.com/photo-1718209881007-c0ecdfc00f9d?w=700&h=875&fit=crop&crop=faces&auto=format"
+                <ImageWithFallback
+                  src={martinPhoto}
                   alt="Martin Jindra"
-                  className="w-full h-full object-cover"
+                  className="w-full h-full object-cover object-top"
                 />
               </div>
               {/* accent block */}
