@@ -19,6 +19,7 @@ import {
 } from "lucide-react"
 import { ImageWithFallback } from "@/app/components/figma/ImageWithFallback"
 import martinPhoto from "@/imports/DSC_7690-1.jpg"
+import martinClientPhoto from "@/imports/martin-u-klienta.jpg"
 import ContactForm from "../components/ContactForm"
 import { TESTIMONIALS } from "../data/testimonials"
 
@@ -351,9 +352,9 @@ export default function Home() {
             <div className="relative">
               <div className="aspect-[4/5] rounded-3xl overflow-hidden bg-muted">
                 <ImageWithFallback
-                  src={martinPhoto}
-                  alt="Martin Jindra"
-                  className="w-full h-full object-cover object-top"
+                  src={martinClientPhoto}
+                  alt="Martin Jindra při cestě za klienty"
+                  className="w-full h-full object-cover"
                 />
               </div>
               <div className="absolute -bottom-6 -right-6 bg-accent text-white rounded-2xl px-5 py-4 shadow-xl">
