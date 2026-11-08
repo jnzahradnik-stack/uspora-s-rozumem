@@ -7,7 +7,6 @@ import {
   Sparkles,
   ArrowDown,
   CookingPot,
-  Brush,
 } from "lucide-react"
 import {
   ServiceHero,
@@ -152,7 +151,7 @@ export default function Vorwerk() {
             className="group rounded-2xl border border-border p-5 flex items-center gap-4 hover:border-accent/40 hover:shadow-sm transition-all"
           >
             <div className="w-12 h-12 rounded-2xl bg-accent/10 text-accent flex items-center justify-center">
-              <Brush size={22} />
+              <Sparkles size={22} />
             </div>
             <div className="flex-1">
               <p className="font-semibold text-foreground">Kobold</p>
